@@ -28,9 +28,9 @@ class WeatherViewModel : ViewModel() {
             try {
                 val response = RetrofitClient.api.getForecast(cityName, apiKey)
                 // Filter to get roughly one forecast per day (e.g., midday entries)
-                _forecastData.value = response.list.filter { it.dt_txt.contains("12:00:00") }
-            } catch (e: Exception) {
-                // Handle error if needed
+                _forecastData.value = response.list.filter { it.dtTxt.contains("12:00:00") }
+            } catch (_: Exception) {
+                _forecastData.value = null
             }
         }
     }
@@ -45,7 +45,7 @@ class WeatherViewModel : ViewModel() {
             try {
                 val results = RetrofitClient.api.searchCities(searchQuery, 5, apiKey)
                 _citySuggestions.value = results
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 _citySuggestions.value = emptyList()
             }
         }
@@ -58,8 +58,11 @@ class WeatherViewModel : ViewModel() {
                 val response = RetrofitClient.api.getWeather(city, apiKey)
                 _weatherData.value = response
                 _errorMessage.value = null // Clear any previous errors
-            } catch (e: Exception) {
+                fetchForecast(city)
+            } catch (_: Exception) {
                 // If the city is invalid or internet is off, this catches the crash
+                _weatherData.value = null
+                _forecastData.value = null
                 _errorMessage.value = "Failed to fetch weather. Check city name or connection."
             }
         }

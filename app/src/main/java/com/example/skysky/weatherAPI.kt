@@ -10,7 +10,7 @@ interface WeatherApi {
     suspend fun getWeather(
         @Query("q") cityName: String,
         @Query("appid") apiKey: String,
-        @Query("units") units: String = "metric"
+        @Query("units") units: String = "metric",
     ): WeatherResponse
 
     // Second function: Searches for matching city names
@@ -18,14 +18,14 @@ interface WeatherApi {
     suspend fun searchCities(
         @Query("q") query: String,
         @Query("limit") limit: Int = 5,
-        @Query("appid") apiKey: String
+        @Query("appid") apiKey: String,
     ): List<CitySearchResult>
 
     @GET("data/2.5/forecast")
     suspend fun getForecast(
         @Query("q") city: String,
         @Query("appid") apiKey: String,
-        @Query("units") units: String = "metric"
+        @Query("units") units: String = "metric",
     ): ForecastResponse
 }
 

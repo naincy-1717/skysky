@@ -175,10 +175,11 @@ fun WeatherScreen(viewModel: WeatherViewModel) {
                 color = textColor.copy(alpha = 0.9f)
             )
 
-            if (errorMessage != null) {
+            val currentError = errorMessage
+            if (currentError != null) {
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = errorMessage!!,
+                    text = currentError,
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.background(cardColor.copy(alpha = 0.9f), shape = MaterialTheme.shapes.small).padding(16.dp),
                     textAlign = TextAlign.Center,
@@ -255,7 +256,7 @@ fun WeatherScreen(viewModel: WeatherViewModel) {
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 list.forEach { item ->
-                                    val dateStr = item.dt_txt.split(" ")[0]
+                                    val dateStr = item.dtTxt.split(" ")[0]
                                     val dayName = dateStr.takeLast(5)
 
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
